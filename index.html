@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kazmiff | オンライン家庭教師</title>
+<style>
+  :root{
+    --bg: #F6F3EC;
+    --bg-panel: #ffffff;
+    --ink: #1C2430;
+    --ink-soft: #4A5567;
+    --line: #DCD5C6;
+    --accent: #2F8F73;
+    --accent-soft: #E4F1EC;
+    --amber: #C97A2E;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --serif: 'Source Serif 4', 'Noto Serif JP', serif;
+    --sans: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width:960px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(246,243,236,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.02em;
+  }
+  .logo span{ color:var(--accent); }
+  .nav-cta{
+    font-size:13px; font-family:var(--mono);
+    padding:8px 16px; border:1px solid var(--ink); border-radius:2px;
+    text-decoration:none; white-space:nowrap;
+  }
+  .nav-cta:hover, .nav-cta:focus-visible{ background:var(--ink); color:var(--bg); }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:88px 0 56px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--accent);
+    letter-spacing:0.08em; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:24px; height:1px; background:var(--accent);
+  }
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(30px, 5vw, 54px);
+    font-weight:600;
+    line-height:1.35;
+    margin:0 0 24px;
+  }
+  h1 .line{
+    display:block;
+    white-space:nowrap;
+  }
+  @media (max-width:420px){
+    h1{ font-size:clamp(26px, 7vw, 40px); }
+  }
+  .hero-lead{
+    font-size:16px; color:var(--ink-soft); max-width:46ch; margin:0 0 36px;
+  }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+  .btn{
+    font-size:14px; padding:13px 26px; border-radius:2px;
+    text-decoration:none; display:inline-block; font-weight:600;
+    transition:transform .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--bg); }
+  .btn-secondary{ border:1px solid var(--ink); color:var(--ink); }
+  .btn:hover, .btn:focus-visible{ transform:translateY(-2px); }
+
+  /* waveform divider - signature element */
+  .waveform{ width:100%; height:52px; overflow:hidden; }
+  .waveform svg{ width:100%; height:100%; display:block; }
+  .waveform path{
+    stroke:var(--accent); stroke-width:1.5; fill:none;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .waveform path{ animation:drift 9s ease-in-out infinite; }
+  }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(3px); }
+  }
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+    margin:56px 0;
+  }
+  .stat{
+    background:var(--bg-panel); padding:26px 20px;
+  }
+  .stat-num{
+    font-family:var(--mono); font-size:22px; color:var(--accent); margin-bottom:6px;
+  }
+  .stat-label{ font-size:13px; color:var(--ink-soft); }
+  @media (max-width:640px){ .stats{ grid-template-columns:1fr; } }
+
+  /* ---------- section shell ---------- */
+  section{ padding:64px 0; }
+  .section-head{ margin-bottom:40px; }
+  .section-num{
+    font-family:var(--mono); font-size:13px; color:var(--ink-soft); margin-bottom:10px;
+  }
+  h2{
+    font-family:var(--serif); font-size:clamp(24px,3vw,32px); font-weight:600; margin:0;
+  }
+
+  /* ---------- strengths ---------- */
+  .strength-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:28px;
+  }
+  .strength-card{
+    background:var(--bg-panel); border:1px solid var(--line); padding:28px 24px;
+  }
+  .strength-card .mark{
+    font-family:var(--mono); color:var(--accent); font-size:13px; margin-bottom:14px; display:block;
+  }
+  .strength-card h3{ font-size:17px; margin:0 0 10px; font-weight:700; }
+  .strength-card p{ font-size:14px; color:var(--ink-soft); margin:0; }
+  @media (max-width:680px){ .strength-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- parents ---------- */
+  .parents{
+    background:var(--bg-panel); border:1px solid var(--line);
+    padding:40px; display:grid; grid-template-columns:1.3fr 1fr; gap:36px; align-items:center;
+  }
+  .parents h2{ margin-bottom:14px; }
+  .parents p{ font-size:14px; color:var(--ink-soft); margin:0 0 12px; }
+  .parents ul{ margin:18px 0 0; padding-left:18px; font-size:14px; color:var(--ink-soft); }
+  .parents li{ margin-bottom:6px; }
+  .parents-cta{ text-align:center; }
+  .parents-cta .price{
+    font-family:var(--mono); font-size:13px; color:var(--accent); margin-bottom:14px;
+  }
+  @media (max-width:720px){ .parents{ grid-template-columns:1fr; } }
+
+  /* ---------- subjects ---------- */
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    font-family:var(--mono); font-size:13px;
+    padding:8px 14px; border:1px solid var(--line); border-radius:20px;
+    background:var(--bg-panel); color:var(--ink-soft);
+  }
+
+  /* ---------- process ---------- */
+  .flow{
+    display:flex; flex-direction:column; gap:0;
+    border-top:1px solid var(--line);
+  }
+  .flow-step{
+    display:grid; grid-template-columns:64px 1fr; gap:20px;
+    padding:22px 0; border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .flow-step .idx{ font-family:var(--mono); color:var(--accent); font-size:14px; }
+  .flow-step h3{ font-size:16px; margin:0 0 6px; font-weight:700; }
+  .flow-step p{ margin:0; font-size:14px; color:var(--ink-soft); }
+
+  /* ---------- pricing ---------- */
+  .price-table{
+    width:100%; border-collapse:collapse; background:var(--bg-panel);
+    border:1px solid var(--line);
+  }
+  .price-table th, .price-table td{
+    text-align:left; padding:16px 18px; border-bottom:1px solid var(--line); font-size:14px;
+  }
+  .price-table th{
+    font-family:var(--mono); font-weight:600; color:var(--ink-soft); font-size:12px;
+    background:var(--accent-soft);
+  }
+  .price-note{ font-size:13px; color:var(--ink-soft); margin-top:14px; }
+
+  /* ---------- voice ---------- */
+  .voice-card{
+    background:var(--accent-soft); border-left:3px solid var(--accent);
+    padding:26px 28px; font-size:15px; color:var(--ink);
+    max-width:60ch;
+  }
+  .voice-card .who{
+    display:block; margin-top:14px; font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+  }
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:var(--ink); color:var(--bg); border-radius:2px; padding:52px 40px;
+    text-align:center;
+  }
+  .contact h2{ color:var(--bg); }
+  .contact p{ color:#C9CFD8; max-width:44ch; margin:16px auto 32px; font-size:15px; }
+  .contact .btn-primary{ background:var(--accent); color:#0E1712; }
+  .contact .btn-secondary{ border-color:#C9CFD8; color:var(--bg); }
+
+  footer{
+    padding:32px 0; font-size:12px; color:var(--ink-soft); text-align:center;
+    font-family:var(--mono);
+  }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">kaz<span>miff</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow">ONLINE PRIVATE TUTOR</div>
+    <h1><span class="line">画面の向こうまで、</span><span class="line">ちゃんと届く指導を。</span></h1>
+    <p class="hero-lead">
+      科目や年代を限定しない、オンライン専門の家庭教師です。対面と変わらない集中力を保つための進行設計と、
+      一人ひとりの理解度に合わせた教材づくりを大切にしています。
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://coconala.com/services/4009360" target="_blank" rel="noopener">ココナラで相談する</a>
+      <a class="btn btn-secondary" href="#flow">指導開始までの流れ</a>
+    </div>
+  </section>
+
+  <div class="waveform" aria-hidden="true">
+    <svg viewBox="0 0 960 52" preserveAspectRatio="none">
+      <path d="M0,26 C40,6 80,46 120,26 C160,6 200,46 240,26 C280,6 320,46 360,26 C400,6 440,46 480,26 C520,6 560,46 600,26 C640,6 680,46 720,26 C760,6 800,46 840,26 C880,6 920,46 960,26" />
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">英語・数学・理系科目</div>
+        <div class="stat-label">対応科目 — 学習相談から受験対策まで</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">小学生〜社会人</div>
+        <div class="stat-label">対応年代 — 受験対策からスキルアップまで</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100% オンライン</div>
+        <div class="stat-label">指導形式 — 全国どこからでも受講可能</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="strengths" class="wrap">
+    <div class="section-head">
+      <div class="section-num">01 — STRENGTHS</div>
+      <h2>オンライン指導だからこそのノウハウ</h2>
+    </div>
+    <div class="strength-grid">
+      <div class="strength-card">
+        <span class="mark">FOCUS</span>
+        <h3>集中を切らさない進行設計</h3>
+        <p>画面越しでも間延びしないよう、時間配分とテンポを組み立てて授業を進行します。</p>
+      </div>
+      <div class="strength-card">
+        <span class="mark">TOOLS</span>
+        <h3>資料共有・録画の活用</h3>
+        <p>画面共有やデジタル教材、授業の録画など、対面にはない振り返りやすさを活かします。</p>
+      </div>
+      <div class="strength-card">
+        <span class="mark">FIT</span>
+        <h3>理解度に合わせた柔軟な設計</h3>
+        <p>決まったカリキュラムに当てはめるのではなく、生徒ごとのつまずきに合わせて組み立てます。</p>
+      </div>
+      <div class="strength-card">
+        <span class="mark">FAMILY</span>
+        <h3>保護者様のご相談も承ります</h3>
+        <p>お子さんとの距離感や関わり方など、学習面以外のお悩みについてのご相談も受け付けています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="parents">
+      <div>
+        <div class="section-num">保護者様へ</div>
+        <h2>「勉強しない」「やる気がない」は、能力の問題ではないことがほとんどです</h2>
+        <p>
+          多くの場合、お子さんはどこでつまずいたのかが見えなくなっているだけです。
+          不登校からの学習再開や、勉強への拒否感が強かったお子さんが「わかる」を取り戻したケースにも携わってきました。
+        </p>
+        <ul>
+          <li>お子さんの支え方・学習環境の整え方に悩んでいる</li>
+          <li>受験を控えているが、家庭での関わり方に自信が持てない</li>
+          <li>大げさな相談ではなく、まず話を聞いてほしい</li>
+        </ul>
+        <p>そんな段階からでも、安心してご相談いただけます。</p>
+      </div>
+      <div class="parents-cta">
+        <div class="price">相談 30分 3,000円〜</div>
+        <a class="btn btn-primary" href="https://coconala.com/services/4009360" target="_blank" rel="noopener">ココナラで相談する</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="subjects" class="wrap">
+    <div class="section-head">
+      <div class="section-num">02 — SUBJECTS</div>
+      <h2>指導科目・対応内容</h2>
+    </div>
+    <div class="chip-row">
+      <span class="chip">英語</span>
+      <span class="chip">数学</span>
+      <span class="chip">理系科目（物理・化学・生物）</span>
+      <span class="chip">大学受験対策</span>
+      <span class="chip">定期テスト対策</span>
+      <span class="chip">保護者様のご相談</span>
+    </div>
+  </section>
+
+  <section id="flow" class="wrap">
+    <div class="section-head">
+      <div class="section-num">03 — PROCESS</div>
+      <h2>指導開始までの流れ</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="idx">01</span>
+        <div>
+          <h3>お問い合わせ・ヒアリング</h3>
+          <p>現状の課題やご希望のペースをうかがいます。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="idx">02</span>
+        <div>
+          <h3>体験授業</h3>
+          <p>実際のオンライン授業を体験いただき、進め方を確認します。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="idx">03</span>
+        <div>
+          <h3>カリキュラム設計</h3>
+          <p>目標と現状のギャップに合わせて学習計画を組み立てます。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="idx">04</span>
+        <div>
+          <h3>継続指導・振り返り</h3>
+          <p>定期的に理解度を確認しながら、必要に応じて計画を調整します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" class="wrap">
+    <div class="section-head">
+      <div class="section-num">04 — PRICING</div>
+      <h2>料金の目安</h2>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr><th>プラン</th><th>時間</th><th>料金（目安）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>体験授業</td><td>30分</td><td>3,000円</td></tr>
+        <tr><td>通常授業</td><td>2時間</td><td>12,000円</td></tr>
+      </tbody>
+    </table>
+    <p class="price-note">※ 詳細・最新の料金はココナラのサービスページをご確認ください。</p>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="contact">
+      <h2>まずは体験授業からお試しください</h2>
+      <p>科目や学年に迷っている段階でも構いません。まずは気軽にご相談ください。</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a class="btn btn-primary" href="https://coconala.com/services/4009360" target="_blank" rel="noopener">ココナラで相談する</a>
+        <a class="btn btn-secondary" href="https://coconala.com/blogs/search?keyword=kazmiff" target="_blank" rel="noopener">ブログを読む</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © kazmiff — オンライン家庭教師
+</footer>
+
+</body>
+</html>
