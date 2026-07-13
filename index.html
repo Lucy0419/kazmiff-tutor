@@ -96,6 +96,29 @@
   .btn-secondary{ border:1px solid var(--ink); color:var(--ink); }
   .btn:hover, .btn:focus-visible{ transform:translateY(-2px); }
 
+  /* profile card */
+  .profile-card{
+    border-left:3px solid var(--accent);
+    background:var(--bg-panel);
+    padding:24px 28px;
+    max-width:52ch;
+    margin-bottom:56px;
+  }
+  .profile-card .label{
+    font-family:var(--mono); font-size:12px; color:var(--accent);
+    letter-spacing:0.08em; margin-bottom:12px; display:block;
+  }
+  .profile-card .cred{
+    font-size:14px; font-weight:700; color:var(--ink); margin:0 0 4px;
+  }
+  .profile-card .years{
+    font-size:13px; color:var(--ink-soft); margin:0 0 14px;
+  }
+  .profile-card p{
+    font-size:14px; color:var(--ink-soft); margin:0 0 10px;
+  }
+  .profile-card p:last-child{ margin-bottom:0; }
+
   /* waveform divider - signature element */
   .waveform{ width:100%; height:52px; overflow:hidden; }
   .waveform svg{ width:100%; height:100%; display:block; }
@@ -163,6 +186,26 @@
     font-family:var(--mono); font-size:13px; color:var(--accent); margin-bottom:14px;
   }
   @media (max-width:720px){ .parents{ grid-template-columns:1fr; } }
+
+  /* ---------- blog cta ---------- */
+  .blog-cta{
+    background:var(--accent-soft); border:1px solid var(--line);
+    padding:36px 40px; text-align:center;
+  }
+  .blog-cta h3{
+    font-family:var(--serif); font-size:20px; font-weight:600; margin:0 0 14px;
+  }
+  .blog-cta p{
+    font-size:14px; color:var(--ink-soft); margin:0 auto 16px; max-width:52ch;
+  }
+  .blog-cta ul{
+    list-style:none; margin:0 auto 16px; padding:0; max-width:52ch; text-align:left;
+    font-size:14px; color:var(--ink);
+  }
+  .blog-cta li{ margin-bottom:8px; padding-left:20px; position:relative; }
+  .blog-cta li::before{
+    content:'—'; position:absolute; left:0; color:var(--accent);
+  }
 
   /* ---------- subjects ---------- */
   .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
@@ -248,6 +291,18 @@
       <a class="btn btn-primary" href="https://coconala.com/services/4009360" target="_blank" rel="noopener">ココナラで相談する</a>
       <a class="btn btn-secondary" href="#flow">指導開始までの流れ</a>
     </div>
+
+    <div class="profile-card">
+      <span class="label">PROFILE</span>
+      <p class="cred">東京大学農学部卒業・同大学院修了（農学修士）</p>
+      <p class="years">家庭教師・学習支援歴15年以上</p>
+      <p>
+        受験対策だけでなく、勉強への苦手意識や不登校、保護者の方の悩みにも向き合ってきました。
+      </p>
+      <p>
+        「何がわからないのかわからない」——そんな状態から、一緒に整理していくことを大切にしています。
+      </p>
+    </div>
   </section>
 
   <div class="waveform" aria-hidden="true">
@@ -322,6 +377,20 @@
         <div class="price">相談 30分 3,000円〜</div>
         <a class="btn btn-primary" href="https://coconala.com/services/4009360" target="_blank" rel="noopener">ココナラで相談する</a>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="blog-cta">
+      <h3>まずはブログをご覧ください</h3>
+      <p>保護者の方へ向けて、</p>
+      <ul>
+        <li>「やる気がない」と見えるとき</li>
+        <li>「この子は大丈夫かな」と不安になるとき</li>
+        <li>塾に向く子ども、向かない子ども</li>
+      </ul>
+      <p>などについて記事を書いています。日々の子育てや学習支援の中で感じたことを、保護者の方の目線に立って発信しています。</p>
+      <a class="btn btn-primary" href="https://coconala.com/blogs/search?keyword=kazmiff" target="_blank" rel="noopener">ブログを読む</a>
     </div>
   </section>
 
